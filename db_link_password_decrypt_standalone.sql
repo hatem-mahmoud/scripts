@@ -12,9 +12,10 @@ declare
    *  Author : Hatem Mahmoud
    *  BLOG   : https://mahmoudhatem.wordpress.com
    *
-   *  Contributor :
+   *  Contributors :
    *  Adric Norris (landstander668) : Strip decrypted password to plaintext portion
    *  Adric Norris (landstander668) : Allow script to be run using SQL*Plus
+   *  Christoph Lutz                : Changes for Oracle 26ai (column LINK$.SPARE1)
    *
    *  
    * Decrypting database Link password 
@@ -146,7 +147,13 @@ begin
    end;
 
    begin
-      select rawtohex( l.passwordx ) into v_enc_passwd
+      select 
+         $IF DBMS_DB_VERSION.VER_LE_19 $THEN
+            rawtohex ( l.passwordx )
+         $ELSE 
+            rawtohex( dbms_lob.substr( l.spare1 ) ) 
+         $END 
+         into v_enc_passwd
          from sys.link$ l
          where l.owner# = ( select u.user_id from dba_users u
                                where u.username = upper( '&owner' )
