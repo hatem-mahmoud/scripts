@@ -14,8 +14,12 @@ AS
 * Decrypting database Link password 
 * Tested in oracle 12.1.0.2.6/12.2.0.1
 * Parameters :  
+*   Oracle <= 19c:
 *      NO_USERID_VERIFIER_SALT from sys.props$
 *      PASSWORDX from sys.link$ 
+*   Oracle 26ai:
+*      NO_USERID_VERIFIER_SALT from sys.props$
+*      SPARE1 from sys.link$ 
 */      
    ztcshpl_v6              VARCHAR2 (32767);
    ztcshpl_v6_offset       NUMBER;
